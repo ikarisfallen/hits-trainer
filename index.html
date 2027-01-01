@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f141a">
+  <title>Hits</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button id="back" class="icon" hidden aria-label="Back">‹</button>
+    <h1 id="title"></h1>
+    <button id="progress-btn" class="icon" aria-label="Progress" title="Progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7.5 15.5l4-4 3 2.5 4.5-6"/></svg></button>
+    <button id="settings-btn" class="icon" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.4" fill="var(--panel)"/><circle cx="15.5" cy="12" r="2.4" fill="var(--panel)"/><circle cx="7.5" cy="17" r="2.4" fill="var(--panel)"/></svg></button>
+    <button id="input" aria-label="USB input">
+      <svg class="plug" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v4.5a5.5 5.5 0 0 1-11 0zM12 17.5v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span id="input-label">Connect USB</span>
+      <span class="meter"><i id="level"></i></span>
+    </button>
+  </header>
+
+  <main id="home">
+    <div class="seg" data-pref="how"><button data-v="read">New hits</button><button data-v="mix">A mix</button><button data-v="one">One rhythm</button></div>
+    <p id="about" class="note"></p>
+    <div id="read-box">
+      <h2>Level</h2>
+      <div class="chips seven" id="levels"></div>
+      <p id="level-about" class="note"></p>
+      <details id="adjust"><summary>Adjust it</summary>
+        <h2>Notes</h2><div class="chips three" id="g-notes"></div>
+        <h2>Rests</h2><div class="chips seven" id="g-rests"></div>
+        <h2>Off the beat after a rest</h2><div class="chips three" id="g-off"></div>
+        <button id="g-tie" class="switch" role="switch"><span><b>Held over the bar line</b></span><i></i></button>
+      </details>
+      <h2>Motifs</h2>
+      <div class="chips four" id="patterns"></div>
+      <p id="pattern-about" class="note"></p>
+      <div id="keep-row"><h2>New motifs</h2><div class="seg" data-pref="keep"><button data-v="1">Each time</button><button data-v="2">After 2</button><button data-v="4">After 4</button><button data-v="0">Never</button></div></div>
+      <div id="feel-row"><h2>Feel</h2><div class="seg" data-pref="feel"><button data-v="swing">Swing</button><button data-v="straight">Straight</button></div></div>
+    </div>
+    <div id="pick-box"><h2 id="pick-head"></h2><button id="pick" class="pick"></button><div id="parts-row"><h2>Work on</h2><div class="chips five" id="parts"></div></div></div>
+    <div id="sample"></div>
+    <h2>Over the changes of</h2>
+    <button id="tune" class="pick"></button>
+    <h2>Tempo</h2>
+    <div class="chips" id="tempos"></div>
+    <div class="two">
+      <div><h2>Play</h2><div class="seg" data-pref="length"><button data-v="16">16 bars</button><button data-v="32">32</button><button data-v="all">All</button></div></div>
+      <div><h2>Time before each</h2><div class="seg" data-pref="gap"><button data-v="0">None</button><button data-v="1">1 bar</button><button data-v="3">3</button></div></div>
+    </div>
+    <div class="two">
+      <div><h2>Keep time with</h2><div class="seg" data-pref="backing"><button data-v="drums">Drums</button><button data-v="click">Click</button><button data-v="24">2 + 4</button></div></div>
+      <div><h2>Help</h2><div class="seg" data-pref="help"><button data-v="none">None</button><button data-v="count">Count</button><button data-v="band">Band</button></div></div>
+    </div>
+    <button id="tones" class="switch" role="switch"><span><b>Check chord tones</b><small>A second score: how many of your hits were a note of the chord, in any octave. It does not change the timing score.</small></span><i></i></button>
+    <p id="opts" class="note"></p>
+  </main>
+  <footer id="home-foot"><p id="last" class="note"></p><button id="go" class="main">Start</button></footer>
+
+  <main id="rhythms" hidden></main>
+  <footer id="rhythms-foot" hidden><div class="row"><button id="own-new">Write your own</button><button id="rhythms-done" class="main">Done</button></div></footer>
+
+  <main id="edit" hidden>
+    <label><h2>Name</h2><input id="e-name" type="text" maxlength="40" autocomplete="off"></label>
+    <div class="two">
+      <div><h2>Feel</h2><div class="seg" id="e-feel"><button data-v="swing">Swung 8ths</button><button data-v="straight">16ths</button></div></div>
+      <div><h2>Bars</h2><div class="seg" id="e-bars"><button data-v="1">1</button><button data-v="2">2</button><button data-v="4">4</button></div></div>
+    </div>
+    <div id="e-score"></div>
+    <p class="note">Tap a place: a hit, then held on, then nothing.</p>
+    <div id="e-grid"></div>
+  </main>
+  <footer id="edit-foot" hidden><div class="row"><button id="e-delete" class="danger">Delete</button><button id="e-save" class="main">Save</button></div></footer>
+
+  <main id="tunes" hidden>
+    <div id="book"><p id="book-text" class="note"></p><button id="book-go"></button></div>
+    <input id="tune-filter" type="search" placeholder="Filter by name" aria-label="Filter by name" autocomplete="off">
+    <div id="tune-list"></div>
+  </main>
+
+  <main id="play" hidden>
+    <div id="top"><p id="where" aria-live="off"></p><p id="tally"></p></div>
+    <div id="result" hidden></div>
+    <div id="score"></div>
+  </main>
+  <footer id="play-foot" hidden>
+    <button id="stop">Stop</button>
+    <div id="after" hidden><button id="next" hidden></button><div class="row"><button id="again">Same again</button><button id="fresh" class="main">New hits</button></div></div>
+  </footer>
+
+  <main id="progress" hidden></main>
+
+  <main id="settings" hidden>
+    <h2>On time within</h2>
+    <div class="seg" data-pref="tol"><button data-v="20">20</button><button data-v="30">30</button><button data-v="40">40</button><button data-v="50">50</button></div>
+    <p class="note">Milliseconds, early or late. Slowdowner uses 30. Up to twice as far out counts a half.</p>
+    <h2>Delay</h2>
+    <p id="delay-text" class="note"></p>
+    <div class="row small"><button id="d-less" aria-label="5 ms less">−5</button><button id="d-measure">Measure</button><button id="d-more" aria-label="5 ms more">+5</button></div>
+    <p class="note">To measure: hold a headphone right against the bass’s pickup, strings damped, and tap Measure. It plays eight short chirps and listens for them. Turning the phone’s Bluetooth off first keeps the Mustang from sending back what it hears by Bluetooth.</p>
+    <h2>Volume</h2>
+    <label class="vol"><span>Drums</span><input id="v-vol" type="range" min="0" max="100"></label>
+    <label class="vol"><span>Band</span><input id="v-bandVol" type="range" min="0" max="100"></label>
+    <h2>History</h2>
+    <button id="clear" class="danger wide">Clear my history</button>
+    <p id="build" class="note"></p>
+  </main>
+
+  <p id="toast" role="status" hidden></p>
+  <script src="listen.js"></script>
+  <script src="attacks.js"></script>
+  <script src="pitch.js"></script>
+  <script src="usb.js"></script>
+  <script src="samples.js"></script>
+  <script src="songbook.js"></script>
+  <script src="chart.js"></script>
+  <script src="rhythms.js"></script>
+  <script src="grade.js"></script>
+  <script src="notation.js"></script>
+  <script src="band.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

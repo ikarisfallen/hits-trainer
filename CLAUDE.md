@@ -15,7 +15,8 @@ Static page, no build: `python -m http.server 4188`, or the `hits-trainer` entry
 - `grade.js` on time, early, late, missed, extra, as Slowdowner grades
 - `app.js` the screens
 - SHARED, never edit here (change them in cellobass-tools-utils): `listen.js` `usb.js` `samples.js` `songbook.js` `chart.js`
-  `drums/` `piano/` `tools/listen-test.js`. This app is not in that repo's `apps.json` yet, so `sync.js` skips it.
+  `drums/` `piano/` `tools/listen-test.js`. `node sync.js` there copies them here and runs `tools/check.js`. After a new
+  `listen.js`, run `tools/attack-check.js` too: `attacks.js` and `pitch.js` are built on it, and the sync does not check them.
 
 ## Rules
 - The default is hits that change all the time: one rhythm repeated gets memorised, not read.
